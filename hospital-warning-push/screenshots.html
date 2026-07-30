@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="医院预警推送平台产品截图 — 登录、监控任务、数据库连接、实时推送、终端监控、数据中心、审计日志等真实运行界面。">
+    <meta name="author" content="肖钰群">
+    <title>产品截图 — 医院预警推送平台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='8' fill='%231a73e8'/><text x='18' y='25' text-anchor='middle' fill='white' font-size='20' font-weight='bold' font-family='sans-serif'>M</text></svg>">
+</head>
+<body>
+
+<nav class="site-nav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-logo">M</div>
+            <span class="nav-title">医院预警推送平台</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="features.html">产品功能</a></li>
+            <li><a href="screenshots.html">产品截图</a></li>
+            <li><a href="security.html">安全合规</a></li>
+            <li><a href="contact.html">关于与联系</a></li>
+            <li><a href="contact.html" class="nav-cta">关于作者</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
+    </div>
+</nav>
+
+<main>
+
+<header class="page-hero">
+    <div class="section-inner">
+        <div class="section-label">SCREENSHOTS</div>
+        <h1>产品真实界面</h1>
+        <p>以下截图全部来自平台真实运行环境（演示数据），点击任意截图可放大查看。</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="section-inner">
+
+        <div class="gallery-filter">
+            <button class="active" data-filter="all">全部</button>
+            <button data-filter="core">核心业务</button>
+            <button data-filter="ops">运维管理</button>
+            <button data-filter="sys">系统与安全</button>
+        </div>
+
+        <div class="gallery-grid">
+
+            <div class="shot-card reveal" data-cat="sys">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">系统登录</span></div>
+                    <img src="images/login.png" alt="系统登录页面" loading="lazy">
+                </div>
+                <div class="shot-caption"><h3>系统登录</h3><p>JWT + bcrypt 认证，登录门禁 + 会话保持</p></div>
+            </div>
+
+            <div class="shot-card reveal" data-cat="core">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">数据库连接</span></div>
+                    <img src="images/connections.png" alt="数据库连接管理" loading="lazy">
+                </div>
+                <div class="shot-caption"><h3>数据库连接</h3><p>多类型数据库统一纳管，连接测试与定时探测</p></div>
+            </div>
+
+            <div class="shot-card reveal" data-cat="core">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">监控任务</span></div>
+                    <img src="images/tasks.png" alt="监控任务" loading="lazy">
+                </div>
+                <div class="shot-caption"><h3>监控任务</h3><p>SQL 巡检 + 过滤规则 + 定时调度</p></div>
+            </div>
+
+            <div class="shot-card reveal" data-cat="core">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">采集与管道清洗</span></div>
+                    <img src="images/pipeline.png" alt="采集与管道清洗" loading="lazy">
+                </div>
+                <div class="shot-caption"><h3>采集与管道清洗</h3><p>水位线增量采集 + 行哈希去重 + 通用清洗</p></div>
+            </div>
+
+            <div class="shot-card reveal" data-cat="core">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">推送记录</span></div>
+                    <img src="images/push-logs.png" alt="推送记录" loading="lazy">
+                </div>
+                <div class="shot-caption"><h3>推送记录</h3><p>全程留痕：任务、通道、接收方、内容可追溯</p></div>
+            </div>
+
+            <div class="shot-card reveal" data-cat="core">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">实时推送</span></div>
+                    <img src="images/live-push.png" alt="实时推送" loading="lazy">
+                </div>
+                <div class="shot-caption"><h3>实时推送</h3><p>在线 Agent 列表 + 一键测试推送</p></div>
+            </div>
+
+            <div class="shot-card reveal" data-cat="core">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">推送通道</span></div>
+                    <img src="images/channels.png" alt="推送通道" loading="lazy">
+                </div>
+                <div class="shot-caption"><h3>推送通道</h3><p>Desktop / 钉钉群机器人 / OA 审批流</p></div>
+            </div>
+
+            <div class="shot-card reveal" data-cat="ops">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">终端监控</span></div>
+                    <img src="images/monitor.png" alt="终端监控" loading="lazy">
+                </div>
+                <div class="shot-caption"><h3>终端监控</h3><p>端点心跳 + 设备组批量管理 + 阈值告警</p></div>
+            </div>
+
+            <div class="shot-card reveal" data-cat="ops">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">数据中心</span></div>
+                    <img src="images/datacenter.png" alt="数据中心" loading="lazy">
+                </div>
+                <div class="shot-caption"><h3>数据中心</h3><p>报表查询 + 自定义运营面板</p></div>
+            </div>
+
+            <div class="shot-card reveal" data-cat="ops">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">系统健康</span></div>
+                    <img src="images/health.png" alt="系统健康" loading="lazy">
+                </div>
+                <div class="shot-caption"><h3>系统健康</h3><p>CPU / 内存 / 磁盘 / 服务状态实时监控</p></div>
+            </div>
+
+            <div class="shot-card reveal" data-cat="sys">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">审计日志</span></div>
+                    <img src="images/audit.png" alt="审计日志" loading="lazy">
+                </div>
+                <div class="shot-caption"><h3>审计日志</h3><p>不可变审计留痕，统计卡片 + 多维筛选</p></div>
+            </div>
+
+            <div class="shot-card reveal" data-cat="sys">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">推送设置</span></div>
+                    <img src="images/settings.png" alt="推送设置" loading="lazy">
+                </div>
+                <div class="shot-caption"><h3>推送设置</h3><p>推送分级 + 免打扰时段 + 钉钉配置</p></div>
+            </div>
+
+        </div>
+
+        <div class="cta-band reveal" style="margin-top:64px;">
+            <h2>对这些界面背后的实现感兴趣？</h2>
+            <p>从服务端到桌面客户端均为个人独立完成，欢迎了解设计思路与技术细节。</p>
+            <a href="contact.html" class="btn btn-primary">关于作者</a>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand">
+                <div class="footer-logo">M</div>
+                <span class="footer-name">医院预警推送平台</span>
+            </div>
+            <p class="footer-tagline">连接医院数据库 → SQL 巡检 → 规则过滤 → 多渠道推送，从被动响应到主动发现。</p>
+        </div>
+        <div class="footer-col">
+            <h4>产品</h4>
+            <a href="features.html">产品功能</a>
+            <a href="screenshots.html">产品截图</a>
+            <a href="security.html">安全合规</a>
+        </div>
+        <div class="footer-col">
+            <h4>更多</h4>
+            <a href="index.html">快速开始</a>
+            <a href="contact.html">关于与联系</a>
+        </div>
+        <div class="footer-col">
+            <h4>联系</h4>
+            <a href="mailto:xiaoyuqun.boluo@qq.com">xiaoyuqun.boluo@qq.com</a>
+            <a href="contact.html">关于作者</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 肖钰群 · 医院预警推送平台 · 保留所有权利</span>
+        <span>肖钰群个人创作作品</span>
+    </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" title="关闭">✕</button>
+    <img src="" alt="" id="lightboxImg">
+</div>
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>

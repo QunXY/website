@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="医院预警推送平台产品功能：多数据库连接、SQL 巡检任务、采集落地 ETL、多渠道推送、终端监控、数据中心报表、RBAC 权限、离线授权与更新。">
+    <meta name="author" content="肖钰群">
+    <title>产品功能 — 医院预警推送平台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='8' fill='%231a73e8'/><text x='18' y='25' text-anchor='middle' fill='white' font-size='20' font-weight='bold' font-family='sans-serif'>M</text></svg>">
+</head>
+<body>
+
+<nav class="site-nav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-logo">M</div>
+            <span class="nav-title">医院预警推送平台</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="features.html">产品功能</a></li>
+            <li><a href="screenshots.html">产品截图</a></li>
+            <li><a href="security.html">安全合规</a></li>
+            <li><a href="contact.html">关于与联系</a></li>
+            <li><a href="contact.html" class="nav-cta">关于作者</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
+    </div>
+</nav>
+
+<main>
+
+<header class="page-hero">
+    <div class="section-inner">
+        <div class="section-label">FEATURES</div>
+        <h1>产品功能全景</h1>
+        <p>从数据源接入到告警触达的完整闭环 — 每个环节都配有真实产品界面。</p>
+    </div>
+</header>
+
+<!-- ══════════════════ 功能图文详情 ══════════════════ -->
+<section class="section">
+    <div class="section-inner">
+
+        <div class="feature-row reveal">
+            <div class="feature-text">
+                <div class="feature-kicker">CONNECT · 数据源接入</div>
+                <h3>多数据库统一纳管</h3>
+                <p>Web 界面一键添加院内各业务数据库，无需在数据库侧安装任何插件。</p>
+                <ul>
+                    <li>支持 Oracle / SQL Server / MySQL / PostgreSQL</li>
+                    <li>连接测试 + 每 5 分钟定时探测，状态一目了然</li>
+                    <li>三态熔断器：源库故障时自动隔离，恢复后自动闭合</li>
+                    <li>查询超时保护，杜绝慢查询拖垮业务库</li>
+                </ul>
+            </div>
+            <div class="feature-media">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">数据库连接</span></div>
+                    <img src="images/connections.png" alt="数据库连接管理界面" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <div class="feature-row reverse reveal">
+            <div class="feature-text">
+                <div class="feature-kicker">INSPECT · SQL 巡检</div>
+                <h3>用 SQL 定义监控逻辑</h3>
+                <p>信息科人人都懂 SQL — 无需编程即可把任意业务规则变成自动巡检任务。</p>
+                <ul>
+                    <li>SQL 编辑 + 结果预览 + 通用 Filter 规则二次过滤</li>
+                    <li>eq / ne / contains / gt / lt / regex 等 9 种运算符</li>
+                    <li>分钟 / 小时 / 天 级定时调度，支持活跃时段限制</li>
+                    <li>仅允许 SELECT + 行数上限，多重安全防线内置</li>
+                </ul>
+            </div>
+            <div class="feature-media">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">监控任务</span></div>
+                    <img src="images/tasks.png" alt="监控任务配置界面" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <div class="feature-row reveal">
+            <div class="feature-text">
+                <div class="feature-kicker">ETL · 采集落地</div>
+                <h3>增量采集与管道清洗</h3>
+                <p>对不宜频繁直查的业务库，可切换「采集落地」模式：数据先增量入仓，再过滤推送。</p>
+                <ul>
+                    <li>水位线（watermark）增量采集，只取新数据</li>
+                    <li>行哈希去重，杜绝重复告警</li>
+                    <li>通用清洗管道：裁剪、类型规整、空值处理</li>
+                    <li>直连 live 与落地 collected 两种模式按任务自由选择</li>
+                </ul>
+            </div>
+            <div class="feature-media">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">采集与管道清洗</span></div>
+                    <img src="images/pipeline.png" alt="采集与管道清洗界面" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <div class="feature-row reverse reveal">
+            <div class="feature-text">
+                <div class="feature-kicker">PUSH · 多渠道触达</div>
+                <h3>桌面弹窗 + 钉钉双通道</h3>
+                <p>告警必须到人。Desktop Agent 常驻科室电脑，钉钉覆盖移动场景。</p>
+                <ul>
+                    <li>Desktop Agent：WebSocket 长连接实时弹窗，支持强制弹窗与独立提示音</li>
+                    <li>钉钉群机器人 Webhook 推送，支持关键词/加签</li>
+                    <li>钉钉 OA 审批流模式：告警直接生成审批实例</li>
+                    <li>在线 Agent 列表实时可见，一键测试推送</li>
+                </ul>
+            </div>
+            <div class="feature-media">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">实时推送</span></div>
+                    <img src="images/live-push.png" alt="实时推送界面" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <div class="feature-row reveal">
+            <div class="feature-text">
+                <div class="feature-kicker">TRACE · 全程留痕</div>
+                <h3>推送记录与闭环审计</h3>
+                <p>谁在什么时间收到了什么内容，全程可查可导出，管理有据可依。</p>
+                <ul>
+                    <li>每次推送的任务、通道、接收方、内容完整记录</li>
+                    <li>多维筛选：时间段、任务、通道、状态</li>
+                    <li>推送失败自动重试与失败原因留存</li>
+                    <li>消息留存天数可配置，过期自动清理</li>
+                </ul>
+            </div>
+            <div class="feature-media">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">推送记录</span></div>
+                    <img src="images/push-logs.png" alt="推送记录界面" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <div class="feature-row reverse reveal">
+            <div class="feature-text">
+                <div class="feature-kicker">MONITOR · 终端监控</div>
+                <h3>终端与服务监控中心</h3>
+                <p>门口屏、叫号机、自助机这些"无人值守"的终端，也纳入统一监控。</p>
+                <ul>
+                    <li>独立端点心跳监测 + 延迟检测 + 子服务配置</li>
+                    <li>设备组批量管理，支持 IP 段 / CSV 批量导入</li>
+                    <li>百分比阈值告警：组内离线超阈值即触发</li>
+                    <li>状态变更自动联动通知，含告警冷却与恢复通知</li>
+                </ul>
+            </div>
+            <div class="feature-media">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">终端监控</span></div>
+                    <img src="images/monitor.png" alt="终端监控界面" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <div class="feature-row reveal">
+            <div class="feature-text">
+                <div class="feature-kicker">INSIGHT · 数据中心</div>
+                <h3>报表查询与运营面板</h3>
+                <p>巡检数据不止用来告警 — 沉淀为报表与面板，支撑运营决策。</p>
+                <ul>
+                    <li>多维报表查询筛选，一键生成与导出</li>
+                    <li>自定义运营面板：统计数字、柱状图、状态列表、汇总卡片自由组合</li>
+                    <li>ECharts 图表本地渲染，内网可用</li>
+                    <li>数据实时刷新，大屏展示友好</li>
+                </ul>
+            </div>
+            <div class="feature-media">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">数据中心</span></div>
+                    <img src="images/datacenter.png" alt="数据中心界面" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <div class="feature-row reverse reveal">
+            <div class="feature-text">
+                <div class="feature-kicker">OPS · 系统运维</div>
+                <h3>系统健康与推送设置</h3>
+                <p>平台自身状态透明可见，推送策略按医院作息精细化配置。</p>
+                <ul>
+                    <li>系统健康页：CPU / 内存 / 磁盘 / 服务状态实时监控</li>
+                    <li>推送类型分级：告警等级、强制弹窗、独立声音逐项配置</li>
+                    <li>免打扰时段：夜间非紧急消息静默处理</li>
+                    <li>离线更新包 7 道校验，内网环境安全升级</li>
+                </ul>
+            </div>
+            <div class="feature-media">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">推送设置</span></div>
+                    <img src="images/settings.png" alt="推送设置界面" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ══════════════════ 补充能力 ══════════════════ -->
+<section class="section section-alt">
+    <div class="section-inner">
+        <div class="section-label">AND MORE</div>
+        <h2 class="section-title">同样值得关注的能力</h2>
+        <div class="grid grid-3">
+            <div class="card reveal">
+                <div class="card-icon blue">🔐</div>
+                <h3>RBAC 细粒度权限</h3>
+                <p>JWT + bcrypt 认证，角色权限精确到模块级 + 操作级，账号启停与密码策略齐备。</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-icon teal">🧭</div>
+                <h3>浏览器安装向导</h3>
+                <p>首次启动自动进入 Setup 引导，浏览器里完成数据库与管理员配置，无需改配置文件。</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-icon amber">📜</div>
+                <h3>离线授权许可</h3>
+                <p>RSA 非对称验签 + 硬件指纹绑定 + 宽限期 + 防回拨，License 热重载不停机。</p>
+            </div>
+        </div>
+        <p style="text-align:center;margin-top:36px;">
+            <a href="screenshots.html" class="btn btn-primary">查看全部真实界面 →</a>
+            <a href="security.html" class="btn btn-outline" style="margin-left:12px;">了解安全合规 →</a>
+        </p>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand">
+                <div class="footer-logo">M</div>
+                <span class="footer-name">医院预警推送平台</span>
+            </div>
+            <p class="footer-tagline">连接医院数据库 → SQL 巡检 → 规则过滤 → 多渠道推送，从被动响应到主动发现。</p>
+        </div>
+        <div class="footer-col">
+            <h4>产品</h4>
+            <a href="features.html">产品功能</a>
+            <a href="screenshots.html">产品截图</a>
+            <a href="security.html">安全合规</a>
+        </div>
+        <div class="footer-col">
+            <h4>更多</h4>
+            <a href="index.html">快速开始</a>
+            <a href="contact.html">关于与联系</a>
+        </div>
+        <div class="footer-col">
+            <h4>联系</h4>
+            <a href="mailto:xiaoyuqun.boluo@qq.com">xiaoyuqun.boluo@qq.com</a>
+            <a href="contact.html">关于作者</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 肖钰群 · 医院预警推送平台 · 保留所有权利</span>
+        <span>肖钰群个人创作作品</span>
+    </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" title="关闭">✕</button>
+    <img src="" alt="" id="lightboxImg">
+</div>
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>

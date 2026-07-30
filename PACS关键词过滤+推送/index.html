@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PACS 关键字过滤 + 钉钉推送 · SANHE IT Tools</title>
+<meta name="description" content="面向医院信息科的 PACS 检查报告关键字筛查与钉钉 OA 自动推送工具：多数据库直连、参数化查询、字段映射、留痕去重，全程可配置、可迁移。">
+<style>
+:root{
+  --primary:#1663d6;
+  --primary-dark:#0e4aa8;
+  --primary-light:#e8f0fd;
+  --accent:#ff4b4b;
+  --ink:#17233d;
+  --ink-2:#4a5872;
+  --ink-3:#8593ad;
+  --bg:#f6f9fe;
+  --card:#ffffff;
+  --line:#e3eaf5;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(22,60,120,.08);
+  --shadow-lg:0 18px 48px rgba(22,60,120,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ===== 顶部导航 ===== */
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--primary),#3f8cff);display:grid;place-items:center;color:#fff;font-size:17px}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--ink-3);line-height:1.2}
+.nav-links{display:flex;gap:28px;font-size:14.5px;color:var(--ink-2)}
+.nav-links a:hover{color:var(--primary)}
+.nav-cta{background:var(--primary);color:#fff;padding:8px 18px;border-radius:8px;font-size:14px;transition:.2s}
+.nav-cta:hover{background:var(--primary-dark)}
+
+/* ===== Hero ===== */
+.hero{background:
+  radial-gradient(900px 420px at 85% -10%,rgba(63,140,255,.16),transparent),
+  radial-gradient(700px 380px at 5% 10%,rgba(22,99,214,.10),transparent),
+  linear-gradient(180deg,#fdfeff, var(--bg));
+  padding:76px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1.25fr;gap:48px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--primary-light);color:var(--primary-dark);font-size:13px;padding:6px 14px;border-radius:999px;font-weight:600;margin-bottom:18px}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--primary)}
+.hero h1{font-size:42px;line-height:1.25;letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:var(--primary);background:linear-gradient(120deg,var(--primary),#3f8cff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.sub{margin:18px 0 28px;color:var(--ink-2);font-size:16.5px;max-width:520px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:10px;font-size:15px;font-weight:600;transition:.2s}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 8px 20px rgba(22,99,214,.3)}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px)}
+.btn-ghost{border:1.5px solid var(--line);background:#fff;color:var(--ink-2)}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+.hero-stats{display:flex;gap:34px;margin-top:34px}
+.hero-stats .item b{font-size:22px;color:var(--primary)}
+.hero-stats .item span{display:block;font-size:12.5px;color:var(--ink-3)}
+.hero-shot{position:relative}
+.hero-shot .frame{border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--line);background:#fff}
+.hero-shot .frame .bar{height:34px;background:#f1f5fb;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 14px}
+.hero-shot .frame .bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.hero-shot .frame .bar i:nth-child(1){background:#ff5f57}
+.hero-shot .frame .bar i:nth-child(2){background:#febc2e}
+.hero-shot .frame .bar i:nth-child(3){background:#28c840}
+.hero-shot .tip{position:absolute;right:-8px;bottom:-14px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;padding:10px 16px;font-size:13px;color:var(--ink-2)}
+.hero-shot .tip b{color:var(--primary)}
+
+/* ===== 通用 Section ===== */
+section{padding:72px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 46px}
+.sec-head .tag{color:var(--primary);font-weight:700;font-size:13.5px;letter-spacing:2px}
+.sec-head h2{font-size:30px;margin:8px 0 12px}
+.sec-head p{color:var(--ink-2);font-size:15.5px}
+
+/* ===== 特性 ===== */
+.features{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feat{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;transition:.25s}
+.feat:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cfdff7}
+.feat .ico{width:46px;height:46px;border-radius:12px;background:var(--primary-light);display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+.feat h3{font-size:17px;margin-bottom:8px}
+.feat p{font-size:14px;color:var(--ink-2)}
+
+/* ===== 产品页面展示 ===== */
+.showcase .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.showcase .tab{padding:9px 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:14.5px;color:var(--ink-2);cursor:pointer;transition:.2s}
+.showcase .tab:hover{border-color:var(--primary);color:var(--primary)}
+.showcase .tab.active{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600;box-shadow:0 6px 16px rgba(22,99,214,.25)}
+.stage{display:grid;grid-template-columns:1.6fr .9fr;gap:34px;align-items:start}
+.stage .shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg);background:#fff;cursor:zoom-in}
+.stage .shot img{transition:.3s}
+.stage .desc h3{font-size:22px;margin-bottom:12px;color:var(--primary-dark)}
+.stage .desc p{color:var(--ink-2);font-size:15px;margin-bottom:16px}
+.stage .desc ul{list-style:none}
+.stage .desc li{position:relative;padding-left:26px;margin-bottom:10px;font-size:14.5px;color:var(--ink-2)}
+.stage .desc li::before{content:"✓";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--primary-light);color:var(--primary);font-size:12px;display:grid;place-items:center;margin-top:4px}
+.stage .zoom-hint{margin-top:10px;font-size:12.5px;color:var(--ink-3);text-align:center}
+.panel{display:none}
+.panel.active{display:grid;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== 工作流 ===== */
+.flow{background:linear-gradient(180deg,#fff,var(--bg));border-top:1px solid var(--line)}
+.flow-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;counter-reset:step}
+.flow-step{text-align:center;padding:0 14px;position:relative}
+.flow-step::before{counter-increment:step;content:counter(step);width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--primary);color:var(--primary);font-weight:700;font-size:17px;display:grid;place-items:center;margin:0 auto 14px;position:relative;z-index:2}
+.flow-step:not(:last-child)::after{content:"";position:absolute;top:21px;left:calc(50% + 30px);width:calc(100% - 60px);height:2px;background:linear-gradient(90deg,var(--primary),#9cc0f5)}
+.flow-step h4{font-size:15.5px;margin-bottom:6px}
+.flow-step p{font-size:13px;color:var(--ink-2)}
+
+/* ===== 技术规格 ===== */
+.spec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.spec{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px}
+.spec h4{font-size:15.5px;color:var(--primary-dark);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.spec table{width:100%;border-collapse:collapse;font-size:13.8px}
+.spec td{padding:7px 4px;border-bottom:1px dashed var(--line);color:var(--ink-2);vertical-align:top}
+.spec td:first-child{width:112px;color:var(--ink-3);white-space:nowrap}
+.spec tr:last-child td{border-bottom:none}
+.spec code{background:var(--primary-light);color:var(--primary-dark);padding:1px 7px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+
+/* ===== CTA ===== */
+.cta{background:linear-gradient(120deg,var(--primary-dark),var(--primary) 55%,#3f8cff);color:#fff;text-align:center;border-radius:20px;padding:56px 30px;margin:20px auto 60px;box-shadow:var(--shadow-lg)}
+.cta h2{font-size:28px;margin-bottom:12px}
+.cta p{opacity:.88;margin-bottom:26px;font-size:15.5px}
+.cta .btn{background:#fff;color:var(--primary-dark)}
+.cta .btn:hover{transform:translateY(-2px)}
+.cta code{background:rgba(255,255,255,.16);padding:3px 10px;border-radius:6px;font-family:Consolas,monospace;font-size:14px}
+
+/* ===== 页脚 ===== */
+footer{border-top:1px solid var(--line);background:#fff;padding:30px 0;text-align:center;color:var(--ink-3);font-size:13.5px}
+footer a{color:var(--primary)}
+footer a:hover{text-decoration:underline}
+
+/* ===== 灯箱 ===== */
+.lightbox{position:fixed;inset:0;background:rgba(12,22,40,.86);z-index:200;display:none;place-items:center;padding:34px;cursor:zoom-out}
+.lightbox.open{display:grid}
+.lightbox img{max-width:100%;max-height:92vh;border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+
+@media (max-width:960px){
+  .hero-grid,.stage{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .flow-grid{grid-template-columns:1fr;gap:26px}
+  .flow-step:not(:last-child)::after{display:none}
+  .spec-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .hero h1{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<!-- 导航 -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top">
+      <span class="logo">📡</span>
+      <span>PACS 关键字过滤 + 钉钉推送<small>SANHE IT Tools · 医院信息科运维工具集</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">核心能力</a>
+      <a href="#showcase">产品页面</a>
+      <a href="#flow">工作流程</a>
+      <a href="#spec">技术规格</a>
+    </div>
+    <a class="nav-cta" href="#start">快速开始</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">医院影像报告 · 智能筛查推送</span>
+      <h1>PACS 报告关键字筛查<br>自动推送 <em>钉钉 OA 审批单</em></h1>
+      <p class="sub">直连 PACS 业务库，按关键字规则筛选检查报告，逐条映射为钉钉 OA 表单并自动发起审批。数据库连接、查询规则、字段映射、凭证与留痕全部界面化配置，零代码迁移到任意院区环境。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#showcase">查看真实产品页面 →</a>
+        <a class="btn btn-ghost" href="#flow">了解工作流程</a>
+      </div>
+      <div class="hero-stats">
+        <div class="item"><b>2 类</b><span>数据库直连<br>SQL Server / Oracle</span></div>
+        <div class="item"><b>100%</b><span>参数化查询<br>防 SQL 注入</span></div>
+        <div class="item"><b>5 页</b><span>配置到推送<br>全流程闭环</span></div>
+        <div class="item"><b>0 代码</b><span>换环境迁移<br>仅需改配置</span></div>
+      </div>
+    </div>
+    <div class="hero-shot">
+      <div class="frame">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <img src="assets/shot_console.png" alt="运行控制台 - 真实产品界面" loading="eager">
+      </div>
+      <div class="tip">▲ 真实产品界面：<b>运行控制台</b> 推送前置校验</div>
+    </div>
+  </div>
+</header>
+
+<!-- 核心能力 -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="sec-head">
+      <div class="tag">CORE FEATURES</div>
+      <h2>核心能力</h2>
+      <p>从数据源到钉钉审批单，把重复性的报告筛查与上报工作交给工具</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat"><div class="ico">🗄️</div><h3>多数据库直连</h3><p>支持 SQL Server（pyodbc）与 Oracle（oracledb），按数据库类型自动切换专属参数（驱动 / 服务名），内置连接探活测试。</p></div>
+      <div class="feat"><div class="ico">🔍</div><h3>关键字规则引擎</h3><p>主表、关联子句、查询字段、匹配字段、排序全可配置；多关键字支持 AND / OR 逻辑，全部参数化 LIKE 绑定，杜绝注入。</p></div>
+      <div class="feat"><div class="ico">📮</div><h3>钉钉 OA 表单映射</h3><p>查询结果列 ↔ OA 表单字段可视化映射编辑，支持 const: 固定文本；自动发起审批实例，逐条推送并回收成功 / 失败明细。</p></div>
+      <div class="feat"><div class="ico">🧾</div><h3>留痕与去重</h3><p>推送前按内容指纹（SHA256）查重跳过已推送记录，推送后无论成败均写入 MySQL 留痕表；MySQL 不可用时自动降级直推。</p></div>
+      <div class="feat"><div class="ico">🔐</div><h3>凭证与缓存可配置</h3><p>钉钉 AppKey / Secret、Redis Token 缓存均界面配置；Redis 留空自动降级为直连取 token，不阻断推送主流程。</p></div>
+      <div class="feat"><div class="ico">🚀</div><h3>推送前置校验</h3><p>执行前汇总数据源、关键字、OA 编码、字段映射等关键配置生成推送概要，缺项即时红牌提示，勾选确认后才允许执行。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 产品页面展示 -->
+<section class="showcase" id="showcase">
+  <div class="container">
+    <div class="sec-head">
+      <div class="tag">PRODUCT TOUR</div>
+      <h2>真实产品页面</h2>
+      <p>以下截图均来自产品运行中的真实界面，点击图片可放大查看</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-panel="p1">🗄️ 数据源连接</button>
+      <button class="tab" data-panel="p2">🔍 查询规则与预览</button>
+      <button class="tab" data-panel="p3">📮 推送配置</button>
+      <button class="tab" data-panel="p4">🧾 留痕 / 去重</button>
+      <button class="tab" data-panel="p5">🚀 运行控制台</button>
+      <button class="tab" data-panel="p6">📋 推送记录</button>
+    </div>
+
+    <div class="panel stage active" id="p1">
+      <div>
+        <div class="shot"><img src="assets/shot_datasource.png" alt="数据源连接页面" loading="lazy"></div>
+        <div class="zoom-hint">点击图片放大查看</div>
+      </div>
+      <div class="desc">
+        <h3>数据源连接</h3>
+        <p>配置要筛查的 PACS 业务库连接，数据库类型不同时专属参数自动切换显示。</p>
+        <ul>
+          <li>SQL Server / Oracle 双类型支持，切换即变更表单</li>
+          <li>主机、端口、库名、账号密码全部界面维护</li>
+          <li>「测试连接」按钮即时探活，先验证再保存</li>
+          <li>连接信息随「保存配置」写入本地 JSON，重启自动加载</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel stage" id="p2">
+      <div>
+        <div class="shot"><img src="assets/shot_query.png" alt="查询规则与预览页面" loading="lazy"></div>
+        <div class="zoom-hint">点击图片放大查看</div>
+      </div>
+      <div class="desc">
+        <h3>查询规则与预览</h3>
+        <p>定义主表、关联、查询字段与关键字匹配逻辑，同页即可预览命中数据。</p>
+        <ul>
+          <li>主表 + JOIN 关联子句自由编写，字段每行一个自动解析</li>
+          <li>关键字匹配字段、排序、条数上限灵活指定</li>
+          <li>多关键字 AND / OR 逻辑一键切换</li>
+          <li>「查询预览」真实执行不推送，先验证规则再上线</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel stage" id="p3">
+      <div>
+        <div class="shot"><img src="assets/shot_pushcfg.png" alt="推送配置页面 - 钉钉 OA 表单" loading="lazy"></div>
+        <div class="zoom-hint">点击图片放大查看</div>
+      </div>
+      <div class="desc">
+        <h3>推送配置 · 钉钉 OA 表单</h3>
+        <p>三个 Tab 分别管理 OA 表单、钉钉凭证与缓存、MySQL 留痕去重。</p>
+        <ul>
+          <li>OA 单编码、发起人 userid、发起部门 dept_id 界面填写</li>
+          <li>字段映射表格化编辑：OA 表单字段 ← 查询结果列名</li>
+          <li>支持 const: 前缀填固定文本，留空行自动忽略</li>
+          <li>必填项缺失时页面顶部黄牌逐项提示</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel stage" id="p4">
+      <div>
+        <div class="shot"><img src="assets/shot_pushcfg_mysql.png" alt="推送配置页面 - MySQL 留痕去重" loading="lazy"></div>
+        <div class="zoom-hint">点击图片放大查看</div>
+      </div>
+      <div class="desc">
+        <h3>推送配置 · MySQL 留痕 / 去重</h3>
+        <p>配置 MySQL 中间库用于推送留痕与内容去重，主机留空自动降级为纯直推。</p>
+        <ul>
+          <li>留痕表 pacs_push_log 自动创建，无需手工建表</li>
+          <li>去重基于流程编码 + 流水号 + 表单内容 SHA256 指纹</li>
+          <li>去重开关可独立启停，留痕不受影响</li>
+          <li>MySQL 故障不阻断推送，自动降级保业务连续</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel stage" id="p5">
+      <div>
+        <div class="shot"><img src="assets/shot_console.png" alt="运行控制台页面" loading="lazy"></div>
+        <div class="zoom-hint">点击图片放大查看</div>
+      </div>
+      <div class="desc">
+        <h3>运行控制台</h3>
+        <p>推送前汇总本次推送概要，缺项校验通过并人工勾选确认后才可执行。</p>
+        <ul>
+          <li>数据源、关键字逻辑、OA 编码、映射条数一屏总览</li>
+          <li>配置缺项红牌逐条列出并指路对应配置页</li>
+          <li>执行需勾选「我已确认」，防止误触发起真实审批单</li>
+          <li>推送完成展示 总数 / 成功 / 失败 / 去重 metric 统计</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel stage" id="p6">
+      <div>
+        <div class="shot"><img src="assets/shot_logs.png" alt="推送记录页面" loading="lazy"></div>
+        <div class="zoom-hint">点击图片放大查看</div>
+      </div>
+      <div class="desc">
+        <h3>推送记录</h3>
+        <p>读取 MySQL 留痕表，按条件核对每一次推送的结果明细。</p>
+        <ul>
+          <li>按日期区间、流水号、推送状态参数化筛选</li>
+          <li>成功 / 失败明细含钉钉返回信息，便于排障</li>
+          <li>查询结果一键导出 CSV 存档</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 工作流程 -->
+<section class="flow" id="flow">
+  <div class="container">
+    <div class="sec-head">
+      <div class="tag">WORKFLOW</div>
+      <h2>五步完成配置到推送</h2>
+      <p>一次「执行推送」的完整链路：查询 → 映射 → 取 token → 发起审批 → 留痕</p>
+    </div>
+    <div class="flow-grid">
+      <div class="flow-step"><h4>连接数据源</h4><p>配置 PACS 库连接并测试连通</p></div>
+      <div class="flow-step"><h4>定义查询规则</h4><p>关键字 + 字段 + 逻辑，预览验证命中</p></div>
+      <div class="flow-step"><h4>配置钉钉推送</h4><p>OA 编码、字段映射、凭证与留痕库</p></div>
+      <div class="flow-step"><h4>控制台执行</h4><p>校验概要、勾选确认、一键推送</p></div>
+      <div class="flow-step"><h4>记录核对</h4><p>留痕查询、状态筛选、CSV 导出</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 技术规格 -->
+<section id="spec">
+  <div class="container">
+    <div class="sec-head">
+      <div class="tag">SPECIFICATIONS</div>
+      <h2>技术规格</h2>
+      <p>为医院内网环境设计，轻量部署、可整体迁移</p>
+    </div>
+    <div class="spec-grid">
+      <div class="spec"><h4>🖥️ 应用形态</h4><table>
+        <tr><td>界面框架</td><td>Streamlit 多页面应用（st.navigation）</td></tr>
+        <tr><td>运行方式</td><td><code>streamlit run app.py</code>，浏览器访问</td></tr>
+        <tr><td>运行平台</td><td>Windows（医院信息科工作站 / 服务器）</td></tr>
+        <tr><td>配置持久化</td><td>本地 JSON（pacs_tool_config.json），重启自动加载</td></tr>
+      </table></div>
+      <div class="spec"><h4>🗄️ 数据源支持</h4><table>
+        <tr><td>SQL Server</td><td>pyodbc 驱动，<code>TOP n</code> + <code>?</code> 占位</td></tr>
+        <tr><td>Oracle</td><td>oracledb 驱动，<code>ROWNUM</code> + <code>:name</code> 命名占位</td></tr>
+        <tr><td>安全性</td><td>所有关键字查询参数化绑定，防 SQL 注入</td></tr>
+        <tr><td>中间库</td><td>MySQL（pymysql），留痕表自动建表</td></tr>
+      </table></div>
+      <div class="spec"><h4>📮 钉钉集成</h4><table>
+        <tr><td>SDK</td><td>alibabacloud-dingtalk 官方 SDK</td></tr>
+        <tr><td>推送目标</td><td>钉钉 OA 审批单（自动发起审批实例）</td></tr>
+        <tr><td>Token 管理</td><td>Redis 缓存（提前 60 秒过期），可降级直连</td></tr>
+        <tr><td>字段映射</td><td>结果列 → 表单字段，支持 const: 固定文本</td></tr>
+      </table></div>
+      <div class="spec"><h4>🛡️ 可靠性设计</h4><table>
+        <tr><td>去重机制</td><td>process_code + 流水号 + 表单内容 SHA256 指纹</td></tr>
+        <tr><td>降级策略</td><td>Redis / MySQL 不可用时自动降级，不阻断推送</td></tr>
+        <tr><td>失败可见</td><td>查询 / 连接异常上抛并界面明示，避免误判无数据</td></tr>
+        <tr><td>操作防呆</td><td>推送需通过缺项校验 + 人工勾选双重确认</td></tr>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="container" id="start">
+  <div class="cta">
+    <h2>三分钟在你的环境跑起来</h2>
+    <p>安装依赖后执行 <code>streamlit run app.py</code>，在「数据源连接」「推送配置」页填好参数即可推送。<br>换新院区 / 新环境无需改一行代码，重新配置页面参数即可整体迁移。</p>
+    <a class="btn" href="#showcase">再看一遍产品页面 ↑</a>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    PACS 关键字过滤 + 钉钉推送 · SANHE IT Tools 医院信息科运维工具集<br>
+    本页所有产品截图均来自运行中的真实界面 · 仅供院内演示使用<br>
+    肖钰群个人作品 · 联系邮箱：<a href="mailto:xiaoyuqun.boluo@qq.com">xiaoyuqun.boluo@qq.com</a>
+  </div>
+</footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox"><img src="" alt="放大预览"></div>
+
+<script>
+// Tab 切换
+const tabs = document.querySelectorAll('.showcase .tab');
+const panels = document.querySelectorAll('.showcase .panel');
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => x.classList.remove('active'));
+  panels.forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.panel).classList.add('active');
+}));
+// 灯箱放大
+const lb = document.getElementById('lightbox');
+const lbImg = lb.querySelector('img');
+document.querySelectorAll('.shot img, .hero-shot .frame img').forEach(img => {
+  img.style.cursor = 'zoom-in';
+  img.addEventListener('click', () => { lbImg.src = img.src; lb.classList.add('open'); });
+});
+lb.addEventListener('click', () => lb.classList.remove('open'));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="医院预警推送平台安全合规 — 参照等保三级 GB/T 22239-2019 落地 36 项安全控制：安全审计、数据脱敏、API 签名、限流、RSA 离线授权。">
+    <meta name="author" content="肖钰群">
+    <title>安全合规 — 医院预警推送平台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='8' fill='%231a73e8'/><text x='18' y='25' text-anchor='middle' fill='white' font-size='20' font-weight='bold' font-family='sans-serif'>M</text></svg>">
+</head>
+<body>
+
+<nav class="site-nav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-logo">M</div>
+            <span class="nav-title">医院预警推送平台</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="features.html">产品功能</a></li>
+            <li><a href="screenshots.html">产品截图</a></li>
+            <li><a href="security.html">安全合规</a></li>
+            <li><a href="contact.html">关于与联系</a></li>
+            <li><a href="contact.html" class="nav-cta">关于作者</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
+    </div>
+</nav>
+
+<main>
+
+<header class="page-hero">
+    <div class="section-inner">
+        <div class="section-label">SECURITY &amp; COMPLIANCE</div>
+        <h1>为医院环境而生的安全设计</h1>
+        <p>参照《GB/T 22239-2019 网络安全等级保护基本要求》第三级，10 大类 36 项安全控制逐条落地 — 医院信息科验收有据可查。</p>
+    </div>
+</header>
+
+<!-- ══════════════════ 安全能力四柱 ══════════════════ -->
+<section class="section">
+    <div class="section-inner">
+        <div class="section-label">PILLARS</div>
+        <h2 class="section-title">四大安全支柱</h2>
+        <div class="grid grid-4">
+            <div class="card reveal">
+                <div class="card-icon blue">🪪</div>
+                <h3>身份与权限</h3>
+                <p>JWT + bcrypt 认证、RBAC 角色权限（模块级 + 操作级）、密码复杂度策略、登录失败锁定、会话超时。</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-icon teal">🛡️</div>
+                <h3>数据保护</h3>
+                <p>DataMasker 按角色脱敏（7 种模式：手机号、身份证、姓名等），日志永不输出密码与 AppSecret 明文。</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-icon amber">📜</div>
+                <h3>审计追溯</h3>
+                <p>不可变审计日志：登录、配置变更、任务执行、数据查询全量留痕，支持完整性校验与导出。</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-icon violet">🚧</div>
+                <h3>通信与边界</h3>
+                <p>HMAC-SHA256 API 签名防篡改、令牌桶限流防滥用、安全响应头全套、CORS 默认仅同源。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════ 审计日志真实界面 ══════════════════ -->
+<section class="section section-alt">
+    <div class="section-inner">
+        <div class="feature-row" style="border:none;padding:0;">
+            <div class="feature-text reveal">
+                <div class="feature-kicker">AUDIT · 真实界面</div>
+                <h3>安全审计，开箱即用</h3>
+                <p>审计不是补丁，而是产品的一等公民 — 每一次登录、每一条配置变更、每一次 HIS 查询都自动留痕。</p>
+                <ul>
+                    <li>统计卡片点击即筛选，安全态势一眼掌握</li>
+                    <li>操作者、动作、对象、IP、时间多维检索</li>
+                    <li>日志只增不改，防篡改设计</li>
+                    <li>HIS 查询安全改造（P0-P2 全级别）已完成</li>
+                </ul>
+            </div>
+            <div class="feature-media reveal">
+                <div class="browser-frame">
+                    <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">审计日志</span></div>
+                    <img src="images/audit.png" alt="审计日志真实界面" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════ 等保对照表 ══════════════════ -->
+<section class="section">
+    <div class="section-inner">
+        <div class="section-label">GB/T 22239-2019</div>
+        <h2 class="section-title">等保三级控制项落地对照</h2>
+        <p class="section-desc">安全控制不靠承诺，靠实现。以下为主要控制类别与平台实现方式对照。</p>
+        <table class="sec-table reveal">
+            <thead>
+            <tr><th>控制类别</th><th>平台实现</th><th>状态</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>身份鉴别</td><td>bcrypt 密码哈希、密码复杂度策略、登录失败锁定、JWT 会话过期</td><td><span class="badge-ok">已落地</span></td></tr>
+            <tr><td>访问控制</td><td>RBAC 角色权限矩阵，模块级 + 操作级双粒度授权，最小权限默认</td><td><span class="badge-ok">已落地</span></td></tr>
+            <tr><td>安全审计</td><td>不可变审计日志，覆盖登录/配置/执行/查询，支持筛选导出</td><td><span class="badge-ok">已落地</span></td></tr>
+            <tr><td>数据完整性</td><td>HMAC-SHA256 API 签名校验，防请求篡改与重放</td><td><span class="badge-ok">已落地</span></td></tr>
+            <tr><td>数据保密性</td><td>DataMasker 角色脱敏（7 种模式），敏感字段掩码显示</td><td><span class="badge-ok">已落地</span></td></tr>
+            <tr><td>入侵防范</td><td>令牌桶限流、SQL 仅 SELECT 白名单、语句安全校验、查询超时熔断</td><td><span class="badge-ok">已落地</span></td></tr>
+            <tr><td>通信安全</td><td>安全响应头全套（CSP / X-Frame-Options 等），CORS 默认仅同源</td><td><span class="badge-ok">已落地</span></td></tr>
+            <tr><td>资源控制</td><td>连接池管理、查询行数上限、调度并发控制、三态熔断器</td><td><span class="badge-ok">已落地</span></td></tr>
+            <tr><td>软件容错</td><td>推送失败重试、源库故障隔离自动恢复、全局暂停开关</td><td><span class="badge-ok">已落地</span></td></tr>
+            <tr><td>可信验证</td><td>离线更新包 7 道校验（签名/哈希/版本/结构等），防供应链篡改</td><td><span class="badge-ok">已落地</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ══════════════════ 授权与部署安全 ══════════════════ -->
+<section class="section section-alt">
+    <div class="section-inner">
+        <div class="section-label">LICENSE &amp; DEPLOY</div>
+        <h2 class="section-title">离线授权与内网友好</h2>
+        <p class="section-desc">医院内网通常无法访问互联网 — 平台从授权到升级全流程支持完全离线。</p>
+        <div class="grid grid-3">
+            <div class="card reveal">
+                <div class="card-icon blue">🔏</div>
+                <h3>RSA 离线授权</h3>
+                <p>License 文件 RSA 非对称验签 + 硬件指纹绑定，无需联网激活；含宽限期与系统时间防回拨机制。</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-icon teal">📦</div>
+                <h3>离线更新升级</h3>
+                <p>更新包经 7 道校验方可安装：数字签名、文件哈希、版本链、包结构等，杜绝被篡改的升级包进入内网。</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-icon amber">🏥</div>
+                <h3>数据不出院</h3>
+                <p>平台完全私有化部署，所有业务数据留在院内；无遥测、无外呼，钉钉推送仅按需配置。</p>
+            </div>
+        </div>
+        <div class="cta-band reveal" style="margin-top:56px;">
+            <h2>对安全体系的实现感兴趣？</h2>
+            <p>从 RBAC、审计到 RSA 离线授权，均为个人独立设计实现，欢迎邮件交流实现思路。</p>
+            <a href="contact.html" class="btn btn-primary">技术交流</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand">
+                <div class="footer-logo">M</div>
+                <span class="footer-name">医院预警推送平台</span>
+            </div>
+            <p class="footer-tagline">连接医院数据库 → SQL 巡检 → 规则过滤 → 多渠道推送，从被动响应到主动发现。</p>
+        </div>
+        <div class="footer-col">
+            <h4>产品</h4>
+            <a href="features.html">产品功能</a>
+            <a href="screenshots.html">产品截图</a>
+            <a href="security.html">安全合规</a>
+        </div>
+        <div class="footer-col">
+            <h4>更多</h4>
+            <a href="index.html">快速开始</a>
+            <a href="contact.html">关于与联系</a>
+        </div>
+        <div class="footer-col">
+            <h4>联系</h4>
+            <a href="mailto:xiaoyuqun.boluo@qq.com">xiaoyuqun.boluo@qq.com</a>
+            <a href="contact.html">关于作者</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 肖钰群 · 医院预警推送平台 · 保留所有权利</span>
+        <span>肖钰群个人创作作品</span>
+    </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" title="关闭">✕</button>
+    <img src="" alt="" id="lightboxImg">
+</div>
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL-RAG 智能助手 — 让大模型读懂你的业务数据库</title>
+  <meta name="description" content="基于 Schema-RAG 的私有化 NL2SQL 工具，面向医院信息系统（HIS）。自然语言生成精准 SQL，直连真实数据库执行，数据不出内网。" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 导航 -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        </span>
+        <span class="brand-name">SQL-RAG 智能助手</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">核心能力</a>
+        <a href="#product">产品界面</a>
+        <a href="#workflow">工作流程</a>
+        <a href="#security">安全合规</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+            <a class="btn btn-primary btn-sm" href="#cta">联系作者</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="hero-badge">🏥 面向医院信息科 · 私有化部署 · 数据不出内网</div>
+        <h1>让大模型<em>读懂</em>你的业务数据库</h1>
+        <p class="hero-sub">
+          不是通用 AI 写 SQL，而是"这个 AI 读过你数据库的结构说明书"。<br />
+          导入 Schema 文档，自然语言提问，秒级生成符合业务语境的精准 SQL，直连真实数据库执行出结果。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cta">联系作者交流</a>
+          <a class="btn btn-ghost" href="#product">查看产品真实界面 ↓</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>1,492</strong><span>HIS 真实表规模验证</span></div>
+          <div class="stat"><strong>17,373</strong><span>Schema 切片自动索引</span></div>
+          <div class="stat"><strong>&lt; 20s</strong><span>提问到结果全流程</span></div>
+          <div class="stat"><strong>100%</strong><span>内网私有化运行</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="container hero-shot">
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="browser-url">http://sql-rag.hospital.local — HIS数据库 · 1,492 张表</span>
+        </div>
+        <img src="assets/shot-result.png" alt="SQL-RAG 智能助手真实界面：自然语言生成 SQL 并直连数据库执行出结果" loading="eager" />
+      </div>
+      <p class="shot-caption">▲ 产品真实运行截图：提问「统计最近7天各科室的门诊挂号人次和挂号费用」→ AI 从 1,492 张表中选出候选表 → 生成 SQL → 执行出结果</p>
+    </div>
+  </section>
+
+  <!-- 痛点 -->
+  <section class="pain">
+    <div class="container">
+      <div class="pain-grid">
+        <div class="pain-card">
+          <span class="pain-icon">😫</span>
+          <h3>信息科工程师</h3>
+          <p>各科室天天提数据需求，重复写统计 SQL，1000+ 张表的关系全靠记忆。</p>
+        </div>
+        <div class="pain-card">
+          <span class="pain-icon">🤯</span>
+          <h3>数据分析师</h3>
+          <p>HIS 表名像 OULINVOICEREG 一样晦涩，找表、拼 JOIN 比写分析逻辑还费时间。</p>
+        </div>
+        <div class="pain-card">
+          <span class="pain-icon">🙋</span>
+          <h3>科室管理人员</h3>
+          <p>不会写 SQL，每次查数据都要排队等信息科，一个数字等一星期。</p>
+        </div>
+        <div class="pain-card">
+          <span class="pain-icon">🔒</span>
+          <h3>共同的顾虑</h3>
+          <p>医疗数据敏感，公有云 AI 工具不敢用，需要完全内网可控的方案。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心能力 -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">核心能力</span>
+        <h2>Schema 即知识库，一次导入长期记忆</h2>
+        <p>针对 HIS 上千张表的场景深度优化：先用轻量 BM25 索引精准选表，再把精选表的完整结构喂给大模型。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🗂️</div>
+          <h3>多系统工作区隔离</h3>
+          <p>HIS、EMR、移动护理各建一个工作区，Schema 记忆、模型配置、查询历史完全隔离，支持密码锁保护。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>先选表，再生成</h3>
+          <p>BM25/TF-IDF 轻量索引从上千张表中筛出候选表，只把相关表的字段、主键、外键注入 Prompt，又快又准。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧠</div>
+          <h3>AI 思考过程可视化</h3>
+          <p>选表→构建提示词→流式生成，每一步实时展示，SQL 引用了不存在的表会被自动拦截并提示。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>即写即执行</h3>
+          <p>左侧 Monaco SQL 编辑器（语法高亮），右侧直连 Oracle / MySQL / PostgreSQL / SQL Server 出结果表格。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔌</div>
+          <h3>任意大模型接入</h3>
+          <p>OpenAI 协议、Ollama 本地模型、企业私有 API 均可配置，支持多模型共存、一键测试连通性。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>默认只读，敏感脱敏</h3>
+          <p>仅允许 SELECT 类查询，连接密码 AES-256 加密存储，标记敏感的字段在结果中自动脱敏。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 产品真实界面 -->
+  <section class="product" id="product">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">产品界面</span>
+        <h2>真实运行截图，不是设计稿</h2>
+        <p>以下截图均来自产品实际运行环境：已导入 1,492 张 HIS 真实表结构。</p>
+      </div>
+
+      <div class="showcase">
+        <div class="showcase-tabs" role="tablist">
+          <button class="tab active" data-shot="assets/shot-home.png" data-caption="工作区首页：HIS / EMR / 移动护理多系统隔离，卡片显示表数量与更新时间，支持密码锁">🗂️ 工作区管理</button>
+          <button class="tab" data-shot="assets/shot-generate.png" data-caption="自然语言生成 SQL：AI 思考过程逐步展示——从 1,492 张表中选出 12 张候选表，构建提示词，流式生成 SQL">✨ 自然语言生成 SQL</button>
+          <button class="tab" data-shot="assets/shot-result.png" data-caption="SQL 执行结果：直连数据库执行，结果表格实时呈现，共 10 行仅 1ms">⚡ 直连数据库执行</button>
+          <button class="tab" data-shot="assets/shot-history.png" data-caption="历史提问：每次生成与执行自动留痕，一键复用历史问题与 SQL">🕘 查询历史</button>
+          <button class="tab" data-shot="assets/shot-models.png" data-caption="模型配置管理：DeepSeek 私有化部署 / Ollama 本地模型自由切换，支持连通性测试">🔌 模型配置</button>
+        </div>
+        <div class="showcase-stage">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              <span class="browser-url">http://sql-rag.hospital.local</span>
+            </div>
+            <img id="showcase-img" src="assets/shot-home.png" alt="产品真实界面截图" loading="lazy" />
+          </div>
+          <p class="shot-caption" id="showcase-caption">工作区首页：HIS / EMR / 移动护理多系统隔离，卡片显示表数量与更新时间，支持密码锁</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 工作流程 -->
+  <section class="workflow" id="workflow">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">工作流程</span>
+        <h2>从提问到结果，只要四步</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-no">01</div>
+          <h3>导入 Schema</h3>
+          <p>上传 YAML / JSON 格式的数据库结构文档（含表说明、外键、业务规则），系统自动解析、切片、建索引。</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-no">02</div>
+          <h3>自然语言提问</h3>
+          <p>「统计最近7天各科室的门诊挂号人次和费用」——像跟同事说话一样描述需求。</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-no">03</div>
+          <h3>AI 选表并生成 SQL</h3>
+          <p>系统从上千张表中筛出相关表，连同外键关系、业务规则一起交给大模型，流式生成 SQL。</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-no">04</div>
+          <h3>审核执行出结果</h3>
+          <p>人工微调后一键执行，直连真实数据库返回结果表格，全程只读安全。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安全合规 -->
+  <section class="security" id="security">
+    <div class="container security-inner">
+      <div class="security-copy">
+        <span class="eyebrow">安全合规</span>
+        <h2>为医疗数据环境而设计</h2>
+        <ul class="security-list">
+          <li><strong>完全私有化</strong> — 前端、后端、向量索引、大模型全部运行在院内内网，数据不出网。</li>
+          <li><strong>只读防线</strong> — SQL 白名单校验，仅允许 SELECT / EXPLAIN 类语句，自动追加行数限制。</li>
+          <li><strong>凭据加密</strong> — 数据库密码与模型 API Key 均 AES-256 加密落盘，建议配合只读账号使用。</li>
+          <li><strong>敏感字段脱敏</strong> — Schema 中标记 is_sensitive 的字段（身份证、手机号等）结果自动打码。</li>
+          <li><strong>幻觉拦截</strong> — 生成的 SQL 引用了 Schema 中不存在的表时自动拦截，杜绝"编表名"。</li>
+          <li><strong>访问控制</strong> — 工作区级密码锁，防止未授权人员进入敏感库的查询界面。</li>
+        </ul>
+      </div>
+      <div class="security-panel">
+        <div class="tech-card">
+          <h4>技术栈</h4>
+          <div class="tech-tags">
+            <span>React 18</span><span>TypeScript</span><span>TailwindCSS</span><span>Monaco Editor</span>
+            <span>FastAPI</span><span>SQLAlchemy</span><span>BM25 / TF-IDF</span><span>ChromaDB</span>
+            <span>DeepSeek / Qwen / Ollama</span><span>Oracle · MySQL · PG · MSSQL</span>
+          </div>
+        </div>
+        <div class="tech-card">
+          <h4>部署要求</h4>
+          <p class="tech-desc">一台内网服务器即可运行（表选择索引无需 GPU）；大模型可复用院内已有的私有化推理服务或 Ollama。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2>你可能想问</h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>和直接用 ChatGPT 写 SQL 有什么区别？</summary>
+          <p>通用大模型不知道你的表名、字段和业务规则，生成的 SQL 往往"看起来对、跑不通"。SQL-RAG 把你的 Schema 文档变成 AI 的长期记忆：表的业务含义、外键关系、"ISDELETE=0 才是有效数据"这类规则都会注入提示词，生成的 SQL 直接可执行。</p>
+        </details>
+        <details>
+          <summary>上千张表，AI 能找对表吗？</summary>
+          <p>可以。我们采用"先选表，再生成"两段式架构：BM25 轻量索引先从全库筛出最相关的候选表（实测 1,492 张 HIS 表场景稳定工作），再把候选表的完整结构交给大模型，避免了长上下文稀释和幻觉。</p>
+        </details>
+        <details>
+          <summary>需要 GPU 服务器吗？</summary>
+          <p>表选择索引基于 BM25/TF-IDF，纯 CPU 即可。大模型部分灵活：可以对接院内已有的私有化推理集群、单卡 Ollama，甚至合规的外部 API——模型配置界面支持任意 OpenAI 协议端点。</p>
+        </details>
+        <details>
+          <summary>会不会误改数据库数据？</summary>
+          <p>不会。执行引擎白名单只放行 SELECT / WITH / EXPLAIN / DESCRIBE / SHOW，任何写操作直接拒绝；同时建议为工具配置数据库只读账号，双重保险。</p>
+        </details>
+        <details>
+          <summary>Schema 文档从哪里来？</summary>
+          <p>支持两种方式：① 按模板整理 YAML（含表说明、外键、业务规则，效果最佳）；② 用配套工具从数据字典 Excel 一键转换生成。文档越完善，SQL 越精准。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="cta">
+    <div class="container cta-inner">
+      <h2>把「等信息科排期」变成「自己 20 秒查出来」</h2>
+      <p>本项目为肖钰群个人独立开发的作品，对 Schema-RAG / NL2SQL 实现感兴趣欢迎邮件交流。</p>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="mailto:xiaoyuqun.boluo@qq.com?subject=SQL-RAG%20技术交流">📧 邮件交流</a>
+        <a class="btn btn-outline" href="#product">再看一眼产品界面</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand brand-footer">
+        <span class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+        </span>
+        <span>SQL-RAG 智能助手</span>
+      </div>
+      <p>基于 Schema-RAG 的私有化 Text-to-SQL 工具 · 面向医院信息系统</p>
+      <p>肖钰群个人作品 · 联系邮箱：<a href="mailto:xiaoyuqun.boluo@qq.com">xiaoyuqun.boluo@qq.com</a></p>
+      <p class="footer-note">© 2026 SQL-RAG 智能助手 · 肖钰群个人作品 · 页面截图均为产品真实运行界面</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

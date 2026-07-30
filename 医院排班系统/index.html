@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>医院值班排班管理平台 — 智能排班 · 公平透明 · 一键发布</title>
+  <meta name="description" content="面向医院行政后勤与医疗业务的一体化值班排班管理平台：CP-SAT 智能自动排班、换班/请假/顶班审批流、公平性看板、通知中心、Excel 导入导出。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>" />
+  <meta name="author" content="肖钰群" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ======== 顶部导航 ======== -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-logo">🏥</span>
+        <span class="brand-name">医院值班排班平台</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#features">核心功能</a>
+        <a href="#screens">产品实拍</a>
+        <a href="#workflow">排班流程</a>
+        <a href="#modules">双板块</a>
+        <a href="#tech">技术架构</a>
+        <a class="nav-cta" href="http://127.0.0.1:8000" target="_blank" rel="noopener">进入系统</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
+    </div>
+  </header>
+
+  <!-- ======== Hero ======== -->
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="hero-badge">v0.2.0 全功能版 · 已上线运行</div>
+        <h1>让医院值班排班<br /><span class="grad">智能、公平、零差错</span></h1>
+        <p class="hero-sub">
+          面向医院行政后勤与医疗业务的一体化排班管理平台。
+          CP-SAT 约束求解引擎自动生成零违规排班草案，换班/请假/顶班全流程线上审批，
+          公平性数据全员透明，值班提醒一个都不漏。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#screens">查看产品实拍 →</a>
+          <a class="btn btn-ghost" href="#features">了解核心功能</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>5+</b><span>值班部门</span></div>
+          <div class="stat"><b>69</b><span>在管人员</span></div>
+          <div class="stat"><b>0</b><span>硬约束违规</span></div>
+          <div class="stat"><b>24h</b><span>值班前提醒</span></div>
+        </div>
+      </div>
+      <div class="hero-shot">
+        <div class="device device-lg tilt">
+          <img src="assets/today.png" alt="今日值班页面（真实截图）" loading="eager" />
+        </div>
+        <div class="device device-sm tilt-r">
+          <img src="assets/fairness.png" alt="公平性看板（真实截图）" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 信任条 ======== -->
+  <div class="trust">
+    <div class="container trust-inner">
+      <span>🔐 JWT 三级角色权限</span>
+      <span>🤖 Google OR-Tools CP-SAT</span>
+      <span>📊 ECharts 可视化</span>
+      <span>📱 移动优先设计</span>
+      <span>📥 Excel 导入 / 导出</span>
+      <span>🔔 企业微信 Webhook 通知</span>
+    </div>
+  </div>
+
+  <!-- ======== 核心功能 ======== -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">核心功能</span>
+        <h2>排班全流程，一个平台全搞定</h2>
+        <p>从排班生成、在线微调、审批变更到通知触达，覆盖医院值班管理的每一个环节。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3>智能自动排班</h3>
+          <p>CP-SAT 约束求解主引擎 + 贪心轮转兜底。硬约束覆盖全部值班规则、连班上限、夜班次日休；软目标均衡总班次 / 夜班 / 周末班，无可行解自动降级并返回违规清单。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✅</div>
+          <h3>换班 / 请假 / 顶班审批流</h3>
+          <p>员工线上发起，负责人一键审批。通过时单事务生效，原排班失效自动驳回，全程写入审批历史与审计日志，双方实时收到通知。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚖️</div>
+          <h3>公平性看板</h3>
+          <p>每人总班次 / 夜班 / 周末班 / 工时 vs 部门均值，标准差、极差一目了然，ECharts 图表可视化，让排班公平公开透明。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📝</div>
+          <h3>在线排班编辑器</h3>
+          <p>部门 × 日期网格点选班次，实时规则校验；草案虚线标识不泄漏到正式视图，微调满意后再发布。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <h3>通知中心</h3>
+          <p>审批动态、排班发布 / 变更、值班前 24 小时自动提醒（每小时扫描、幂等去重），可同步推送企业微信机器人。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📥</div>
+          <h3>Excel 导入导出</h3>
+          <p>模板下载、批量导入解析、月度网格导出，与既有 Excel 工作习惯无缝衔接，迁移零成本。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3>登录与角色权限</h3>
+          <p>admin / 部门负责人 / 员工三级角色。员工只看自己该看的，负责人限本部门，管理员全量掌控。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📞</div>
+          <h3>今日值班一键拨号</h3>
+          <p>各部门当天值班人员、班次、电话集中展示，紧急情况点击号码直接拨号，附明日值班预览。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 产品实拍 ======== -->
+  <section class="section section-dark" id="screens">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker kicker-light">产品实拍</span>
+        <h2>真实系统页面，所见即所得</h2>
+        <p>以下全部为系统实际运行截图，点击图片可放大查看。</p>
+      </div>
+
+      <div class="screen-tabs" id="screenTabs">
+        <button class="tab active" data-tab="s-today">今日值班</button>
+        <button class="tab" data-tab="s-calendar">月历总览</button>
+        <button class="tab" data-tab="s-editor">排班编辑器</button>
+        <button class="tab" data-tab="s-fairness">公平性看板</button>
+        <button class="tab" data-tab="s-auto">自动排班</button>
+        <button class="tab" data-tab="s-staff">人员管理</button>
+      </div>
+
+      <div class="screen-stage">
+        <div class="screen-panel active" id="s-today">
+          <div class="device device-stage"><img src="assets/medical-today.png" alt="今日值班 — 医疗业务板块真实页面" class="zoomable" /></div>
+          <div class="screen-note">
+            <h3>今日值班</h3>
+            <p>内科医生、内科护理、外科…各科室当日值班人员、班次与联系电话集中呈现，支持行政后勤 / 医疗业务双板块切换，紧急联络一键拨号。</p>
+          </div>
+        </div>
+        <div class="screen-panel" id="s-calendar">
+          <div class="device device-stage"><img src="assets/calendar.png" alt="月历总览真实页面" class="zoomable" /></div>
+          <div class="screen-note">
+            <h3>月历总览</h3>
+            <p>整月排班日历视图，每天各部门值班人数汇总一目了然，快速定位缺排与冲突日期。</p>
+          </div>
+        </div>
+        <div class="screen-panel" id="s-editor">
+          <div class="device device-stage"><img src="assets/editor.png" alt="排班编辑器真实页面" class="zoomable" /></div>
+          <div class="screen-note">
+            <h3>在线排班编辑器</h3>
+            <p>人员 × 日期网格点选排班，实时规则校验；虚线标识草案班次，与正式数据严格隔离。</p>
+          </div>
+        </div>
+        <div class="screen-panel" id="s-fairness">
+          <div class="device device-stage"><img src="assets/fairness.png" alt="公平性看板真实页面" class="zoomable" /></div>
+          <div class="screen-note">
+            <h3>公平性看板</h3>
+            <p>人均班次、标准差、极差指标 + 每人总班次 / 夜班 / 周末班柱状图 + 工时明细表，公平数据全员可查。</p>
+          </div>
+        </div>
+        <div class="screen-panel" id="s-auto">
+          <div class="device device-stage"><img src="assets/auto.png" alt="自动排班工作台真实页面" class="zoomable" /></div>
+          <div class="screen-note">
+            <h3>自动排班工作台</h3>
+            <p>选择月份、部门与引擎，一键生成排班草案，网格微调后确认发布，全程草案不进入正式视图。</p>
+          </div>
+        </div>
+        <div class="screen-panel" id="s-staff">
+          <div class="device device-stage"><img src="assets/medical-staff.png" alt="人员管理真实页面" class="zoomable" /></div>
+          <div class="screen-note">
+            <h3>人员管理</h3>
+            <p>全部门人员档案，支持部门筛选与姓名 / 电话搜索，一键查看任意成员本月排班。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 排班流程 ======== -->
+  <section class="section" id="workflow">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">排班流程</span>
+        <h2>四步完成整月排班</h2>
+        <p>草案与正式数据严格隔离，发布前反复微调，发布后自动通知全员。</p>
+      </div>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <h3>生成草案</h3>
+          <p>选定月份与部门，CP-SAT 引擎秒级生成零违规排班草案。</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <h3>网格微调</h3>
+          <p>编辑器中点选调整个别班次，实时校验值班规则不越线。</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <h3>确认发布</h3>
+          <p>一键发布转为正式排班，可选替换当月既有数据，或整体废弃重来。</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-num">4</div>
+          <h3>自动触达</h3>
+          <p>发布 / 变更即时通知相关人员，值班前 24 小时再次自动提醒。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 双板块 ======== -->
+  <section class="section section-tint" id="modules">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">双板块架构</span>
+        <h2>行政后勤 + 医疗业务，一套平台两种场景</h2>
+        <p>顶栏一键切换板块，数据与权限彻底隔离，各管各的班、互不干扰。</p>
+      </div>
+      <div class="module-grid">
+        <div class="module-card">
+          <div class="module-tag tag-admin">行政后勤板块</div>
+          <h3>行政总值班 · 后勤保障</h3>
+          <ul>
+            <li>行政一线 / 行政二线总值班</li>
+            <li>信息部：工作日夜班 + 周末白班</li>
+            <li>总务部电工：主班 / 副班交替</li>
+            <li>医学装备部：全天班待命</li>
+          </ul>
+        </div>
+        <div class="module-card">
+          <div class="module-tag tag-med">医疗业务板块</div>
+          <h3>临床科室 · 医护排班</h3>
+          <ul>
+            <li>内科 / 外科医生：听班、门诊、病房、医生夜班</li>
+            <li>护理单元：护理白班、大夜班、小夜班</li>
+            <li>科室独立班次体系与值班规则</li>
+            <li>护士长限本科室管理权限</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 技术架构 ======== -->
+  <section class="section" id="tech">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">技术架构</span>
+        <h2>轻量可靠，随处可部署</h2>
+        <p>无重型依赖，一台普通服务器即可运行，内网离线环境同样适用。</p>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-card"><b>后端</b><span>Python FastAPI + SQLite（WAL）</span></div>
+        <div class="tech-card"><b>前端</b><span>Vue 3 + Vite + Pinia + ECharts</span></div>
+        <div class="tech-card"><b>排班引擎</b><span>OR-Tools CP-SAT + 贪心兜底</span></div>
+        <div class="tech-card"><b>认证</b><span>JWT（HS256）+ PBKDF2 哈希</span></div>
+        <div class="tech-card"><b>Excel</b><span>openpyxl 导入 / 导出 / 模板</span></div>
+        <div class="tech-card"><b>质量保障</b><span>pytest 全链路自动化测试</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== CTA ======== -->
+  <section class="cta">
+    <div class="container cta-inner">
+      <h2>把整月排班的时间，从两天缩短到十分钟</h2>
+      <p>现在就体验智能排班带来的效率提升。</p>
+      <div class="hero-actions center">
+        <a class="btn btn-light" href="http://127.0.0.1:8000" target="_blank" rel="noopener">立即进入系统</a>
+        <a class="btn btn-outline" href="#screens">再看看产品实拍</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 页脚 ======== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-logo">🏥</span> 医院值班排班管理平台
+        <p>智能排班 · 公平透明 · 一键发布</p>
+        <p class="footer-author">肖钰群个人作品 · <a href="mailto:xiaoyuqun.boluo@qq.com">xiaoyuqun.boluo@qq.com</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="#features">核心功能</a>
+        <a href="#screens">产品实拍</a>
+        <a href="#workflow">排班流程</a>
+        <a href="#tech">技术架构</a>
+      </div>
+      <div class="footer-copy">© 2026 医院值班排班管理平台 v0.2.0 · 肖钰群个人作品 · 联系邮箱：<a href="mailto:xiaoyuqun.boluo@qq.com">xiaoyuqun.boluo@qq.com</a></div>
+    </div>
+  </footer>
+
+  <!-- ======== 图片放大层 ======== -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="关闭">✕</button>
+    <img id="lightboxImg" src="" alt="放大截图" />
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

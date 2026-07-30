@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="关于医院预警推送平台与作者肖钰群 — 个人独立设计开发的作品，技术交流请联系 xiaoyuqun.boluo@qq.com。">
+    <meta name="author" content="肖钰群">
+    <title>关于与联系 — 医院预警推送平台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='8' fill='%231a73e8'/><text x='18' y='25' text-anchor='middle' fill='white' font-size='20' font-weight='bold' font-family='sans-serif'>M</text></svg>">
+</head>
+<body>
+
+<nav class="site-nav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-logo">M</div>
+            <span class="nav-title">医院预警推送平台</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="features.html">产品功能</a></li>
+            <li><a href="screenshots.html">产品截图</a></li>
+            <li><a href="security.html">安全合规</a></li>
+            <li><a href="contact.html">关于与联系</a></li>
+            <li><a href="contact.html" class="nav-cta">关于作者</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
+    </div>
+</nav>
+
+<main>
+
+<header class="page-hero">
+    <div class="section-inner">
+        <div class="section-label">ABOUT &amp; CONTACT</div>
+        <h1>关于这个产品，和它背后的人</h1>
+        <p>医院预警推送平台由肖钰群独立设计与开发 — 一个人，也可以把一件事做完整。</p>
+    </div>
+</header>
+
+<!-- ══════════════════ 关于产品 ══════════════════ -->
+<section class="section">
+    <div class="section-inner">
+        <div class="section-label">ABOUT THE PRODUCT</div>
+        <h2 class="section-title">为什么做这个平台</h2>
+        <p class="section-desc">医院信息科每天面对几十套业务系统：HIS、LIS、PACS、叫号、自助机……异常往往等到科室电话打过来才知道。这个平台要做的事情很简单 — 让数据库里的异常，主动找到人。</p>
+        <div class="grid grid-3">
+            <div class="card reveal">
+                <div class="card-icon blue">🎯</div>
+                <h3>专注一件事</h3>
+                <p>连接数据库 → 执行 SQL → 过滤结果 → 推送到人。不做大而全的运维平台，只把"预警推送"这条链路做透。</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-icon teal">🏥</div>
+                <h3>为医院场景设计</h3>
+                <p>内网可用、离线授权、离线升级、等保对照、SQL 即规则 — 每个设计决策都来自医院信息科的真实约束。</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-icon amber">🔄</div>
+                <h3>持续迭代</h3>
+                <p>1.0 核心功能已就绪，采集落地、终端监控、数据中心等能力持续打磨中，欢迎提出你的场景需求。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════ 关于作者 ══════════════════ -->
+<section class="section section-alt">
+    <div class="section-inner">
+        <div class="section-label">ABOUT THE AUTHOR</div>
+        <h2 class="section-title">肖钰群 · 个人创作作品</h2>
+        <p class="section-desc">从架构设计、服务端开发、Web 管理后台、桌面客户端到安全合规实现，本平台为肖钰群个人独立完成的完整作品。如果你在医院信息科工作，或者对这类"数据库巡检 + 主动推送"的场景感兴趣，非常欢迎交流。</p>
+        <div class="grid grid-4">
+            <div class="card reveal">
+                <div class="card-icon blue">⚙️</div>
+                <h3>服务端</h3>
+                <p>FastAPI + PostgreSQL + APScheduler，Repository 分层，28+ 路由模块。</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-icon teal">🖥️</div>
+                <h3>Web 后台</h3>
+                <p>纯静态 SPA，零构建零依赖，模块化命名空间架构，ECharts 可视化。</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-icon violet">💬</div>
+                <h3>桌面客户端</h3>
+                <p>Desktop Agent 常驻托盘，WebSocket 长连接实时弹窗提醒。</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-icon amber">🔒</div>
+                <h3>安全体系</h3>
+                <p>RBAC、审计、脱敏、签名、限流、RSA 离线授权，参照等保三级落地。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════ 联系方式 ══════════════════ -->
+<section class="section">
+    <div class="section-inner">
+        <div class="section-label">CONTACT</div>
+        <h2 class="section-title">联系与交流</h2>
+        <p class="section-desc">本平台为个人独立创作的作品展示。如果你对技术实现、架构设计或医院信息化场景感兴趣，欢迎发一封邮件交流。</p>
+        <div class="contact-grid">
+            <div class="card contact-card reveal">
+                <div class="card-icon blue">✉️</div>
+                <h3>电子邮箱</h3>
+                <p>技术交流、经验分享与作品反馈的首选渠道，一般 1 个工作日内回复。</p>
+                <a class="contact-link" href="mailto:xiaoyuqun.boluo@qq.com">xiaoyuqun.boluo@qq.com</a>
+            </div>
+            <div class="card contact-card reveal">
+                <div class="card-icon teal">🖥️</div>
+                <h3>技术交流</h3>
+                <p>欢迎交流数据库巡检、消息推送、桌面客户端与安全体系等方向的实现思路。</p>
+                <a class="contact-link" href="mailto:xiaoyuqun.boluo@qq.com?subject=%E6%8A%80%E6%9C%AF%E4%BA%A4%E6%B5%81%20%E2%80%94%20%E5%8C%BB%E9%99%A2%E9%A2%84%E8%AD%A6%E6%8E%A8%E9%80%81%E5%B9%B3%E5%8F%B0">邮件交流</a>
+            </div>
+        </div>
+        <div class="cta-band reveal" style="margin-top:64px;">
+            <h2>让异常主动找到人</h2>
+            <p>这是一件个人独立完成的完整作品，欢迎交流指正。</p>
+            <a href="mailto:xiaoyuqun.boluo@qq.com" class="btn btn-primary">邮件交流</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand">
+                <div class="footer-logo">M</div>
+                <span class="footer-name">医院预警推送平台</span>
+            </div>
+            <p class="footer-tagline">连接医院数据库 → SQL 巡检 → 规则过滤 → 多渠道推送，从被动响应到主动发现。</p>
+        </div>
+        <div class="footer-col">
+            <h4>产品</h4>
+            <a href="features.html">产品功能</a>
+            <a href="screenshots.html">产品截图</a>
+            <a href="security.html">安全合规</a>
+        </div>
+        <div class="footer-col">
+            <h4>更多</h4>
+            <a href="index.html">快速开始</a>
+            <a href="contact.html">关于与联系</a>
+        </div>
+        <div class="footer-col">
+            <h4>联系</h4>
+            <a href="mailto:xiaoyuqun.boluo@qq.com">xiaoyuqun.boluo@qq.com</a>
+            <a href="contact.html">关于作者</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 肖钰群 · 医院预警推送平台 · 保留所有权利</span>
+        <span>肖钰群个人创作作品</span>
+    </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" title="关闭">✕</button>
+    <img src="" alt="" id="lightboxImg">
+</div>
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>

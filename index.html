@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="肖钰群个人作品集 — 医院信息化方向的四个独立开发项目：医院预警推送平台、PACS 关键字过滤推送、SQL-RAG 智能助手、医院值班排班管理平台。">
+  <meta name="author" content="肖钰群">
+  <title>肖钰群 · 个人作品集 — 医院信息化工具</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='8' fill='%232563eb'/><text x='18' y='25' text-anchor='middle' fill='white' font-size='18' font-weight='bold' font-family='sans-serif'>作</text></svg>">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-soft: #101a2e;
+      --card: #141f36;
+      --card-hover: #182543;
+      --line: rgba(148, 163, 184, .14);
+      --ink: #e8eef8;
+      --ink-2: #a7b4c9;
+      --ink-3: #7285a0;
+      --blue: #3b82f6;
+      --teal: #2dd4bf;
+      --violet: #a78bfa;
+      --amber: #fbbf24;
+      --radius: 18px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── 背景光晕 ── */
+    .glow {
+      position: fixed; pointer-events: none; z-index: 0;
+      width: 720px; height: 720px; border-radius: 50%;
+      filter: blur(140px); opacity: .16;
+    }
+    .glow-1 { top: -240px; left: -160px; background: #2563eb; }
+    .glow-2 { bottom: -280px; right: -180px; background: #7c3aed; }
+
+    main { position: relative; z-index: 1; }
+
+    /* ── Hero ── */
+    .hero { padding: 92px 0 56px; text-align: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 18px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(59, 130, 246, .08);
+      color: var(--ink-2); font-size: 13.5px; letter-spacing: .5px;
+    }
+    .hero h1 {
+      margin-top: 26px;
+      font-size: clamp(30px, 5vw, 52px);
+      letter-spacing: -1px; line-height: 1.25; font-weight: 800;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(120deg, #60a5fa, #34d399 55%, #a78bfa);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-sub {
+      margin: 18px auto 0; max-width: 640px;
+      color: var(--ink-2); font-size: clamp(15px, 1.8vw, 17px);
+    }
+    .hero-meta {
+      margin-top: 28px; display: flex; justify-content: center;
+      gap: 12px 28px; flex-wrap: wrap;
+      color: var(--ink-3); font-size: 13.5px;
+    }
+    .hero-meta span::before { content: "· "; color: var(--blue); font-weight: 700; }
+
+    /* ── 项目卡片 ── */
+    .projects { padding: 28px 0 40px; }
+    .grid {
+      display: grid; gap: 26px;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .project-card {
+      display: flex; flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease, background .3s ease;
+      opacity: 0; transform: translateY(24px);
+    }
+    .project-card.show { opacity: 1; transform: translateY(0); }
+    .project-card:hover {
+      transform: translateY(-6px);
+      background: var(--card-hover);
+      border-color: rgba(96, 165, 250, .4);
+      box-shadow: 0 22px 48px rgba(2, 8, 23, .55);
+    }
+    .shot-wrap {
+      position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--line);
+    }
+    .shot-wrap img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top;
+      display: block; transition: transform .5s ease;
+    }
+    .project-card:hover .shot-wrap img { transform: scale(1.04); }
+    .shot-wrap::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(11, 18, 32, .55));
+    }
+    .card-tag {
+      position: absolute; top: 14px; left: 14px; z-index: 2;
+      padding: 4px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; letter-spacing: .5px;
+      color: #fff; backdrop-filter: blur(6px);
+    }
+    .tag-blue   { background: rgba(37, 99, 235, .82); }
+    .tag-teal   { background: rgba(13, 148, 136, .82); }
+    .tag-violet { background: rgba(124, 58, 237, .82); }
+    .tag-amber  { background: rgba(217, 119, 6, .82); }
+    .card-body { padding: 24px 26px 26px; display: flex; flex-direction: column; flex: 1; }
+    .card-title { display: flex; align-items: center; gap: 10px; }
+    .card-title .icon { font-size: 22px; }
+    .card-title h2 { font-size: 19.5px; letter-spacing: -.3px; }
+    .card-desc { margin-top: 10px; color: var(--ink-2); font-size: 14.5px; flex: 1; }
+    .card-chips { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 3px 11px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(148, 163, 184, .07);
+      color: var(--ink-3); font-size: 12px;
+    }
+    .card-enter {
+      margin-top: 20px; display: inline-flex; align-items: center; gap: 8px;
+      color: #7db4ff; font-size: 14.5px; font-weight: 600;
+    }
+    .card-enter .arrow { transition: transform .25s ease; }
+    .project-card:hover .card-enter .arrow { transform: translateX(5px); }
+
+    /* ── 页脚 ── */
+    .footer {
+      margin-top: 36px; padding: 40px 0 48px;
+      border-top: 1px solid var(--line);
+      text-align: center; color: var(--ink-3); font-size: 13.5px;
+    }
+    .footer a { color: #7db4ff; }
+    .footer a:hover { text-decoration: underline; }
+    .footer p + p { margin-top: 8px; }
+
+    @media (max-width: 820px) {
+      .hero { padding: 68px 0 40px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+
+<main>
+
+  <!-- ══════════════ Hero ══════════════ -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-badge">🏥 医院信息化 · 独立设计与开发 · 个人作品集</div>
+      <h1>肖钰群的<em>个人作品</em>展示</h1>
+      <p class="hero-sub">
+        围绕医院信息科的真实工作场景，独立完成的四个完整项目 —
+        从数据库巡检预警、报告关键字筛查，到 NL2SQL 智能查询与智能排班。
+      </p>
+      <div class="hero-meta">
+        <span>4 个完整项目</span>
+        <span>服务端 / Web / 桌面客户端</span>
+        <span>全部截图来自真实运行界面</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════ 项目入口 ══════════════ -->
+  <section class="projects">
+    <div class="container grid">
+
+      <a class="project-card" href="hospital-warning-push/index.html">
+        <div class="shot-wrap">
+          <span class="card-tag tag-blue">预警推送</span>
+          <img src="hospital-warning-push/images/monitor.png" alt="医院预警推送平台界面截图" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title"><span class="icon">📡</span><h2>医院预警推送平台</h2></div>
+          <p class="card-desc">连接院内业务数据库，SQL 定时巡检 → 规则过滤 → 推送到桌面客户端与钉钉。含 Web 管理后台、桌面 Agent 与参照等保三级落地的安全体系。</p>
+          <div class="card-chips">
+            <span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">WebSocket</span><span class="chip">RBAC / 审计</span>
+          </div>
+          <span class="card-enter">进入站点 <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="project-card" href="SQL智能助手/index.html">
+        <div class="shot-wrap">
+          <span class="card-tag tag-violet">NL2SQL</span>
+          <img src="SQL智能助手/assets/shot-generate.png" alt="SQL-RAG 智能助手界面截图" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title"><span class="icon">🧠</span><h2>SQL-RAG 智能助手</h2></div>
+          <p class="card-desc">基于 Schema-RAG 的私有化 NL2SQL 工具：导入数据库结构说明书，自然语言提问，秒级生成精准 SQL 并直连真实数据库执行，数据不出内网。</p>
+          <div class="card-chips">
+            <span class="chip">Schema-RAG</span><span class="chip">DeepSeek / Ollama</span><span class="chip">1,492 张 HIS 真实表验证</span>
+          </div>
+          <span class="card-enter">进入站点 <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="project-card" href="PACS关键词过滤+推送/index.html">
+        <div class="shot-wrap">
+          <span class="card-tag tag-teal">PACS 筛查</span>
+          <img src="PACS关键词过滤+推送/assets/shot_query.png" alt="PACS 关键字过滤推送界面截图" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title"><span class="icon">🔎</span><h2>PACS 关键字过滤 + 钉钉推送</h2></div>
+          <p class="card-desc">面向医院信息科的检查报告关键字筛查工具：多数据库直连、参数化查询、字段映射、留痕去重，命中结果自动推送钉钉 OA，全程可配置、可迁移。</p>
+          <div class="card-chips">
+            <span class="chip">多数据库直连</span><span class="chip">关键字规则</span><span class="chip">钉钉推送</span><span class="chip">留痕去重</span>
+          </div>
+          <span class="card-enter">进入站点 <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="project-card" href="医院排班系统/index.html">
+        <div class="shot-wrap">
+          <span class="card-tag tag-amber">智能排班</span>
+          <img src="医院排班系统/assets/calendar.png" alt="医院值班排班管理平台界面截图" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-title"><span class="icon">📅</span><h2>医院值班排班管理平台</h2></div>
+          <p class="card-desc">行政后勤与医疗业务一体化排班：CP-SAT 智能自动排班、换班 / 请假 / 顶班审批流、公平性看板、值班提醒与企业微信通知、Excel 导入导出。</p>
+          <div class="card-chips">
+            <span class="chip">CP-SAT 求解器</span><span class="chip">审批流</span><span class="chip">公平性看板</span><span class="chip">一键拨号</span>
+          </div>
+          <span class="card-enter">进入站点 <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ══════════════ 页脚 ══════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <p>以上项目均为肖钰群个人独立设计与开发的作品，页面截图来自真实运行界面。</p>
+      <p>技术交流 · <a href="mailto:xiaoyuqun.boluo@qq.com">xiaoyuqun.boluo@qq.com</a></p>
+      <p>© 2026 肖钰群 · 个人作品集</p>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // 卡片进场动画：依次淡入上浮
+  const cards = document.querySelectorAll('.project-card');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  cards.forEach((card, i) => {
+    card.style.transitionDelay = (i % 2) * 90 + 'ms';
+    io.observe(card);
+  });
+</script>
+
+</body>
+</html>
