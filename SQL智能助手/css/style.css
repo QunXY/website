@@ -64,6 +64,8 @@ img { max-width: 100%; display: block; }
 .brand-logo svg { width: 18px; height: 18px; }
 .nav-links { display: flex; gap: 28px; font-size: 14.5px; color: var(--ink-2); }
 .nav-links a:hover { color: var(--primary); }
+.nav-links a.nav-back { color: var(--ink-3); font-size: 13.5px; padding-right: 24px; border-right: 1px solid var(--border); }
+.nav-links a.nav-back:hover { color: var(--primary); }
 
 /* Hero */
 .hero { position: relative; padding: 88px 0 56px; overflow: hidden; background:
@@ -252,7 +254,9 @@ img { max-width: 100%; display: block; }
 
 /* 响应式 */
 @media (max-width: 960px) {
-  .nav-links { display: none; }
+  .nav-links { display: flex; align-items: center; }
+  .nav-links a:not(.nav-back):not(.btn) { display: none; }
+  .nav-links a.nav-back { border-right: none; padding-right: 0; margin-right: 18px; }
   .pain-grid { grid-template-columns: repeat(2, 1fr); }
   .feature-grid { grid-template-columns: repeat(2, 1fr); }
   .steps { flex-direction: column; }

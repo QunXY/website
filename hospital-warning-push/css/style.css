@@ -65,6 +65,8 @@ ul { list-style: none; }
 }
 .nav-links a:hover { color: var(--blue); background: var(--blue-light); }
 .nav-links a.active { color: var(--blue); font-weight: 600; background: var(--blue-light); }
+.nav-links a.nav-back { color: var(--ink-mute); font-size: 13.5px; }
+.nav-links a.nav-back:hover { color: var(--blue); background: none; }
 .nav-cta {
     margin-left: 10px; padding: 8px 18px !important;
     background: var(--blue); color: #fff !important; border-radius: 6px; font-weight: 600;

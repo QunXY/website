@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SQL-RAG 智能助手 — 让大模型读懂你的业务数据库</title>
-  <meta name="description" content="基于 Schema-RAG 的私有化 NL2SQL 工具，面向医院信息系统（HIS）。自然语言生成精准 SQL，直连真实数据库执行，数据不出内网。" />
+  <title>NL2SQL-Studio 智能助手 — 让大模型读懂你的业务数据库</title>
+  <meta name="description" content="基于 Schema-RAG 的私有化 NL2SQL 工具，面向医院信息系统（HIS）。多轮对话式查询：意图路由 + 问题改写 + SQL 增量修改，BM25+向量 RRF 混合检索，自然语言生成精准 SQL，直连真实数据库执行，数据不出内网。" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -16,9 +16,10 @@
         <span class="brand-logo">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
         </span>
-        <span class="brand-name">SQL-RAG 智能助手</span>
+        <span class="brand-name">NL2SQL-Studio 智能助手</span>
       </a>
       <nav class="nav-links">
+        <a href="../index.html" class="nav-back">← 返回作品集</a>
         <a href="#features">核心能力</a>
         <a href="#product">产品界面</a>
         <a href="#workflow">工作流程</a>
@@ -37,8 +38,9 @@
         <div class="hero-badge">🏥 面向医院信息科 · 私有化部署 · 数据不出内网</div>
         <h1>让大模型<em>读懂</em>你的业务数据库</h1>
         <p class="hero-sub">
-          不是通用 AI 写 SQL，而是"这个 AI 读过你数据库的结构说明书"。<br />
-          导入 Schema 文档，自然语言提问，秒级生成符合业务语境的精准 SQL，直连真实数据库执行出结果。
+          不是通用 AI 写 SQL，而是“这个 AI 读过你数据库的结构说明书”。<br />
+          导入 Schema 文档，像和同事对话一样连续追问 — 意图路由自动衔接上下文，
+          BM25+向量 RRF 混合检索精准选表，秒级生成可执行 SQL，直连真实数据库出结果。
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#cta">联系作者交流</a>
@@ -46,7 +48,7 @@
         </div>
         <div class="hero-stats">
           <div class="stat"><strong>1,492</strong><span>HIS 真实表规模验证</span></div>
-          <div class="stat"><strong>17,373</strong><span>Schema 切片自动索引</span></div>
+          <div class="stat"><strong>recall@12 100%</strong><span>混合检索选表召回率</span></div>
           <div class="stat"><strong>&lt; 20s</strong><span>提问到结果全流程</span></div>
           <div class="stat"><strong>100%</strong><span>内网私有化运行</span></div>
         </div>
@@ -56,9 +58,9 @@
       <div class="browser-frame">
         <div class="browser-bar">
           <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-          <span class="browser-url">http://sql-rag.hospital.local — HIS数据库 · 1,492 张表</span>
+          <span class="browser-url">http://nl2sql-studio.hospital.local — HIS数据库 · 1,492 张表</span>
         </div>
-        <img src="assets/shot-result.png" alt="SQL-RAG 智能助手真实界面：自然语言生成 SQL 并直连数据库执行出结果" loading="eager" />
+        <img src="assets/shot-result.png" alt="NL2SQL-Studio 智能助手真实界面：自然语言生成 SQL 并直连数据库执行出结果" loading="eager" />
       </div>
       <p class="shot-caption">▲ 产品真实运行截图：提问「统计最近7天各科室的门诊挂号人次和挂号费用」→ AI 从 1,492 张表中选出候选表 → 生成 SQL → 执行出结果</p>
     </div>
@@ -97,8 +99,8 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">核心能力</span>
-        <h2>Schema 即知识库，一次导入长期记忆</h2>
-        <p>针对 HIS 上千张表的场景深度优化：先用轻量 BM25 索引精准选表，再把精选表的完整结构喂给大模型。</p>
+        <h2>Schema 即知识库，对话即查询</h2>
+        <p>针对 HIS 上千张表的场景深度优化：BM25+向量双通道检索精准选表，多轮对话式生成，SQL 始终可执行。</p>
       </div>
       <div class="feature-grid">
         <div class="feature-card">
@@ -107,14 +109,14 @@
           <p>HIS、EMR、移动护理各建一个工作区，Schema 记忆、模型配置、查询历史完全隔离，支持密码锁保护。</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">🎯</div>
-          <h3>先选表，再生成</h3>
-          <p>BM25/TF-IDF 轻量索引从上千张表中筛出候选表，只把相关表的字段、主键、外键注入 Prompt，又快又准。</p>
+          <div class="feature-icon">💬</div>
+          <h3>多轮对话式查询</h3>
+          <p>意图路由自动区分新问题与追问，问题改写补全指代，SQL 增量修改只改该改的部分 — 像和同事讨论一样连续追问。</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">🧠</div>
-          <h3>AI 思考过程可视化</h3>
-          <p>选表→构建提示词→流式生成，每一步实时展示，SQL 引用了不存在的表会被自动拦截并提示。</p>
+          <div class="feature-icon">🔎</div>
+          <h3>BM25 + 向量 RRF 混合检索</h3>
+          <p>关键词与语义双通道召回、RRF 融合排序，1,492 张 HIS 表场景 recall@12 达 100%，只把相关表结构注入 Prompt。</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">⚡</div>
@@ -129,7 +131,7 @@
         <div class="feature-card">
           <div class="feature-icon">🛡️</div>
           <h3>默认只读，敏感脱敏</h3>
-          <p>仅允许 SELECT 类查询，连接密码 AES-256 加密存储，标记敏感的字段在结果中自动脱敏。</p>
+          <p>仅允许 SELECT 类查询，连接密码 AES-256 加密存储，标记敏感的字段在结果中自动脱敏；引用不存在表的幻觉 SQL 自动拦截。</p>
         </div>
       </div>
     </div>
@@ -177,25 +179,25 @@
         <div class="step">
           <div class="step-no">01</div>
           <h3>导入 Schema</h3>
-          <p>上传 YAML / JSON 格式的数据库结构文档（含表说明、外键、业务规则），系统自动解析、切片、建索引。</p>
+          <p>上传 YAML / JSON 格式的数据库结构文档（含表说明、外键、业务规则），自动解析、切片、建 BM25+向量双索引。</p>
         </div>
         <div class="step-arrow">→</div>
         <div class="step">
           <div class="step-no">02</div>
           <h3>自然语言提问</h3>
-          <p>「统计最近7天各科室的门诊挂号人次和费用」——像跟同事说话一样描述需求。</p>
+          <p>「统计最近7天各科室的门诊挂号人次和费用」——像跟同事说话一样描述需求，支持连续追问。</p>
         </div>
         <div class="step-arrow">→</div>
         <div class="step">
           <div class="step-no">03</div>
-          <h3>AI 选表并生成 SQL</h3>
-          <p>系统从上千张表中筛出相关表，连同外键关系、业务规则一起交给大模型，流式生成 SQL。</p>
+          <h3>意图路由 + 混合检索</h3>
+          <p>自动识别新问题还是追问，改写补全指代；BM25+向量 RRF 检索选出相关表，连同外键与业务规则注入提示词。</p>
         </div>
         <div class="step-arrow">→</div>
         <div class="step">
           <div class="step-no">04</div>
-          <h3>审核执行出结果</h3>
-          <p>人工微调后一键执行，直连真实数据库返回结果表格，全程只读安全。</p>
+          <h3>增量生成并执行</h3>
+          <p>追问场景基于上一轮 SQL 增量修改，流式生成；人工微调后一键执行，直连真实数据库出结果，全程只读安全。</p>
         </div>
       </div>
     </div>
@@ -221,7 +223,7 @@
           <h4>技术栈</h4>
           <div class="tech-tags">
             <span>React 18</span><span>TypeScript</span><span>TailwindCSS</span><span>Monaco Editor</span>
-            <span>FastAPI</span><span>SQLAlchemy</span><span>BM25 / TF-IDF</span><span>ChromaDB</span>
+            <span>FastAPI</span><span>SQLAlchemy</span><span>BM25 + 向量双路检索</span><span>RRF 融合</span><span>ChromaDB</span>
             <span>DeepSeek / Qwen / Ollama</span><span>Oracle · MySQL · PG · MSSQL</span>
           </div>
         </div>
@@ -247,7 +249,11 @@
         </details>
         <details>
           <summary>上千张表，AI 能找对表吗？</summary>
-          <p>可以。我们采用"先选表，再生成"两段式架构：BM25 轻量索引先从全库筛出最相关的候选表（实测 1,492 张 HIS 表场景稳定工作），再把候选表的完整结构交给大模型，避免了长上下文稀释和幻觉。</p>
+          <p>可以。选表采用 BM25 关键词与向量语义双通道召回、RRF 融合排序：两者互补，表名晦涩也能靠语义命中，实测 1,492 张 HIS 表场景 recall@12 达 100%，再把候选表完整结构交给大模型，避免长上下文稀释和幻觉。</p>
+        </details>
+        <details>
+          <summary>支持连续追问吗？</summary>
+          <p>支持。意图路由自动区分「新问题 / 追问上一轮 / 换个问法」；追问时先对问题改写补全指代（如“再按科室分组一下”），再基于上一轮 SQL 做增量修改而非重新生成，多轮下来口径一致、不会跑偏。</p>
         </details>
         <details>
           <summary>需要 GPU 服务器吗？</summary>
@@ -283,11 +289,11 @@
         <span class="brand-logo">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
         </span>
-        <span>SQL-RAG 智能助手</span>
+        <span>NL2SQL-Studio 智能助手</span>
       </div>
-      <p>基于 Schema-RAG 的私有化 Text-to-SQL 工具 · 面向医院信息系统</p>
-      <p>肖钰群个人作品 · 联系邮箱：<a href="mailto:xiaoyuqun.boluo@qq.com">xiaoyuqun.boluo@qq.com</a></p>
-      <p class="footer-note">© 2026 SQL-RAG 智能助手 · 肖钰群个人作品 · 页面截图均为产品真实运行界面</p>
+      <p>基于 Schema-RAG 的私有化多轮对话 NL2SQL 工具 · 面向医院信息系统 · <a href="../index.html">← 返回作品集主页</a></p>
+      <p>肖钰群个人作品 · 联系邮箱：<a href="mailto:xiaoyuqun.boluo@qq.com">xiaoyuqun.boluo@qq.com</a> · <a href="https://github.com/QunXY/my-projects/tree/main/NL2SQL-Studio" target="_blank" rel="noopener">GitHub 项目文档 ↗</a></p>
+      <p class="footer-note">© 2026 NL2SQL-Studio 智能助手 · 肖钰群个人作品 · 页面截图均为产品真实运行界面</p>
     </div>
   </footer>
 
